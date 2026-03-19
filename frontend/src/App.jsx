@@ -6,6 +6,7 @@ import { AuthProvider } from './contexts/AuthContext';
 
 // 2. Import all your Pages
 import LandingPage from './pages/LandingPage';
+import LoginPage from './pages/LoginPage';
 import StudentLogin from './pages/StudentLogin';
 import AlumniLogin from './pages/AlumniLogin';
 import AdminLogin from './pages/AdminLogin';
@@ -16,34 +17,27 @@ import AlumnusProfilePage from './pages/AlumnusDetail';
 import { MentorshipForm } from './pages/Mentorship';
 import JobsPage from './pages/JobsPage';
 import EventsPage from './pages/EventsPage';
+import RegisterPage from './pages/RegisterPage';
+import StudentRegisterPage from './pages/StudentRegisterPage';
+import AlumniRegisterPage from './pages/AlumniRegisterPage';
 
-// Placeholder UI for Login/Register (Replace these with your actual files later)
-const Login = () => (
-  <div className="flex flex-col items-center justify-center h-screen">
-    <h1 className="text-3xl font-bold mb-4">Login Page</h1>
-    <p>Please implement your login form here.</p>
-  </div>
-);
-
-const Register = () => (
-  <div className="flex flex-col items-center justify-center h-screen">
-    <h1 className="text-3xl font-bold mb-4">Register Page</h1>
-    <p>Please implement your registration form here.</p>
-  </div>
-);
+// 3. Import Footer component
+import { Footer } from './components/Footer';
 
 function App() {
   return (
     <Router>
       <AuthProvider>
-        <div className="min-h-screen bg-gray-900">
+        <div className="min-h-screen bg-gray-900 flex flex-col">
           <Routes>
             {/* Initial Redirect: Go to Landing Page by default */}
             <Route path="/" element={<LandingPage />} />
 
             {/* Auth Routes */}
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+            <Route path="/register/student" element={<StudentRegisterPage />} />
+            <Route path="/register/alumni" element={<AlumniRegisterPage />} />
             <Route path="/student-login" element={<StudentLogin />} />
             <Route path="/alumni-login" element={<AlumniLogin />} />
             <Route path="/admin-login" element={<AdminLogin />} />
@@ -62,6 +56,7 @@ function App() {
             {/* 404 - If page not found, go to Login */}
             <Route path="*" element={<Navigate to="/login" />} />
           </Routes>
+          <Footer />
         </div>
       </AuthProvider>
     </Router>

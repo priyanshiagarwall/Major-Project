@@ -1,15 +1,32 @@
 import React, { useState } from 'react';
 import { Users, ArrowLeft, Eye, EyeOff } from 'lucide-react';
+import { useNavigate, Link } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
 
 const StudentLogin = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const { login, error: authError, loading: authLoading } = useAuth();
+  const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log('Student login:', { email, password });
+    setIsLoading(true);
+
+    try {
+      await login(email, password);
+      // Login successful - AuthContext will handle redirect
+    } catch (err) {
+      // Error is handled by AuthContext
+      console.error('Login failed:', err);
+    } finally {
+      setIsLoading(false);
+    }
   };
+
+  const isLoadingState = isLoading || authLoading;
 
   return (
     <div className="min-h-screen bg-gray-900 text-white flex items-center justify-center px-4">
@@ -37,6 +54,13 @@ const StudentLogin = () => {
           <p className="text-gray-400 text-center mb-8">
             Access mentorship opportunities, job postings, and connect with alumni
           </p>
+
+          {/* Error Display */}
+          {authError && (
+            <div className="mb-4 p-3 bg-red-900 border border-red-700 rounded-lg">
+              <p className="text-red-200 text-sm">{authError}</p>
+            </div>
+          )}
 
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-6">
@@ -101,12 +125,22 @@ const StudentLogin = () => {
             {/* Login Button */}
             <button
               type="submit"
-              className="w-full bg-green-400 text-gray-900 py-3 rounded-lg font-semibold hover:bg-green-500 transition-colors duration-300 flex items-center justify-center"
+              disabled={isLoadingState}
+              className="w-full bg-green-400 text-gray-900 py-3 rounded-lg font-semibold hover:bg-green-500 transition-colors duration-300 flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              Login as Student
-              <svg className="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
+              {isLoadingState ? (
+                <>
+                  <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-gray-900 mr-2"></div>
+                  Logging in...
+                </>
+              ) : (
+                <>
+                  Login as Student
+                  <svg className="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                </>
+              )}
             </button>
           </form>
 
@@ -114,9 +148,9 @@ const StudentLogin = () => {
           <div className="mt-6 text-center">
             <p className="text-gray-400">
               Don't have an account?{' '}
-              <a href="/register" className="text-green-400 hover:text-green-500">
+              <Link to="/register" className="text-green-400 hover:text-green-500">
                 Register here
-              </a>
+              </Link>
             </p>
           </div>
         </div>

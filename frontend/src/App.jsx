@@ -34,17 +34,18 @@ function App() {
             <Route path="/" element={<LandingPage />} />
 
             {/* Auth Routes */}
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/register" element={<RegisterPage />} />
-            <Route path="/register/student" element={<StudentRegisterPage />} />
-            <Route path="/register/alumni" element={<AlumniRegisterPage />} />
             <Route path="/student-login" element={<StudentLogin />} />
             <Route path="/alumni-login" element={<AlumniLogin />} />
             <Route path="/admin-login" element={<AdminLogin />} />
+            <Route path="/register" element={<RegisterPage />} />
+            <Route path="/register/student" element={<StudentRegisterPage />} />
+            <Route path="/register/alumni" element={<AlumniRegisterPage />} />
 
             {/* Dashboard Routes */}
+            <Route path="/dashboard" element={<StudentDashboard />} />
             <Route path="/student-dashboard" element={<StudentDashboard />} />
             <Route path="/alumni-dashboard" element={<AlumniDashboard />} />
+            <Route path="/admin" element={<StudentDashboard />} />
 
             {/* Core Feature Routes */}
             <Route path="/directory" element={<DirectoryPage />} />
@@ -53,8 +54,8 @@ function App() {
             <Route path="/jobs" element={<JobsPage />} />
             <Route path="/events" element={<EventsPage />} />
 
-            {/* 404 - If page not found, go to Login */}
-            <Route path="*" element={<Navigate to="/login" />} />
+            {/* 404 - If page not found, go to Student Login */}
+            <Route path="*" element={<Navigate to="/student-login" />} />
           </Routes>
           <Footer />
         </div>

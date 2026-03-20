@@ -11,7 +11,7 @@ import alumniRoutes from './src/lib/routes/alumniRoutes.js';
 import jobRoutes from './src/lib/routes/jobRoutes.js'
 
 const app = express();
-const PORT = process.env.PORT || 5001; // Fallback to 5001 if .env is missing
+const PORT = process.env.PORT || 4000; // Fallback to 4000 if .env is missing
 
 // 1. Middleware
 app.use(cors()); // Allows your frontend (localhost:5173) to talk to backend

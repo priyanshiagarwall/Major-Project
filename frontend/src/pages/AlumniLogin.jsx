@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { GraduationCap, ArrowLeft, Eye, EyeOff } from 'lucide-react';
 
 const AlumniLogin = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -15,8 +17,8 @@ const AlumniLogin = () => {
     <div className="min-h-screen bg-gray-900 text-white flex items-center justify-center px-4">
       <div className="max-w-md w-full">
         {/* Back Button */}
-        <button 
-          onClick={() => window.history.back()}
+        <button
+          onClick={() => navigate('/')}
           className="mb-6 flex items-center text-gray-400 hover:text-white transition-colors"
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
@@ -81,8 +83,8 @@ const AlumniLogin = () => {
               </div>
             </div>
 
-            {/* Remember Me & Forgot Password */}
-            <div className="flex items-center justify-between">
+            {/* Remember Me */}
+            <div className="flex items-center justify-start">
               <div className="flex items-center">
                 <input
                   type="checkbox"
@@ -93,9 +95,6 @@ const AlumniLogin = () => {
                   Remember me
                 </label>
               </div>
-              <a href="#" className="text-sm text-green-400 hover:text-green-500">
-                Forgot password?
-              </a>
             </div>
 
             {/* Login Button */}
@@ -114,9 +113,9 @@ const AlumniLogin = () => {
           <div className="mt-6 text-center">
             <p className="text-gray-400">
               Don't have an account?{' '}
-              <a href="/register" className="text-green-400 hover:text-green-500">
+              <Link to="/register" className="text-green-400 hover:text-green-500">
                 Register here
-              </a>
+              </Link>
             </p>
           </div>
         </div>

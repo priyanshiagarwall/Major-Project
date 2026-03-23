@@ -1,38 +1,28 @@
 import React, { useState } from 'react';
 import { Users, ArrowLeft, Eye, EyeOff } from 'lucide-react';
-import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 
 const StudentLogin = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-  const { login, error: authError, loading: authLoading } = useAuth();
-  const navigate = useNavigate();
+  const { login, loading, error } = useAuth();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsLoading(true);
-
     try {
-      await login(email, password);
-      // Login successful - AuthContext will handle redirect
+      await login(email, password, 'student');
     } catch (err) {
       // Error is handled by AuthContext
-      console.error('Login failed:', err);
-    } finally {
-      setIsLoading(false);
+      console.error('Student login error:', err);
     }
   };
-
-  const isLoadingState = isLoading || authLoading;
 
   return (
     <div className="min-h-screen bg-gray-900 text-white flex items-center justify-center px-4">
       <div className="max-w-md w-full">
         {/* Back Button */}
-        <button 
+        <button
           onClick={() => window.history.back()}
           className="mb-6 flex items-center text-gray-400 hover:text-white transition-colors"
         >
@@ -54,13 +44,6 @@ const StudentLogin = () => {
           <p className="text-gray-400 text-center mb-8">
             Access mentorship opportunities, job postings, and connect with alumni
           </p>
-
-          {/* Error Display */}
-          {authError && (
-            <div className="mb-4 p-3 bg-red-900 border border-red-700 rounded-lg">
-              <p className="text-red-200 text-sm">{authError}</p>
-            </div>
-          )}
 
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-6">
@@ -105,8 +88,8 @@ const StudentLogin = () => {
               </div>
             </div>
 
-            {/* Remember Me */}
-            <div className="flex items-center justify-start">
+            {/* Remember Me & Forgot Password */}
+            <div className="flex items-center justify-between">
               <div className="flex items-center">
                 <input
                   type="checkbox"
@@ -117,17 +100,30 @@ const StudentLogin = () => {
                   Remember me
                 </label>
               </div>
+              <a href="#" className="text-sm text-green-400 hover:text-green-500">
+                Forgot password?
+              </a>
             </div>
+
+            {/* Error Display */}
+            {error && (
+              <div className="bg-red-500 bg-opacity-20 border border-red-500 text-red-400 px-4 py-3 rounded-lg">
+                {error}
+              </div>
+            )}
 
             {/* Login Button */}
             <button
               type="submit"
-              disabled={isLoadingState}
-              className="w-full bg-green-400 text-gray-900 py-3 rounded-lg font-semibold hover:bg-green-500 transition-colors duration-300 flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
+              disabled={loading}
+              className="w-full bg-green-400 text-gray-900 px-6 py-3 rounded-lg font-semibold hover:bg-green-500 transition-colors duration-300 flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {isLoadingState ? (
+              {loading ? (
                 <>
-                  <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-gray-900 mr-2"></div>
+                  <svg className="animate-spin h-4 w-4 mr-2" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                  </svg>
                   Logging in...
                 </>
               ) : (
@@ -145,9 +141,9 @@ const StudentLogin = () => {
           <div className="mt-6 text-center">
             <p className="text-gray-400">
               Don't have an account?{' '}
-              <Link to="/register" className="text-green-400 hover:text-green-500">
+              <a href="/register" className="text-green-400 hover:text-green-500">
                 Register here
-              </Link>
+              </a>
             </p>
           </div>
         </div>

@@ -1,16 +1,11 @@
 import express from 'express';
-import { register, login, getCurrentUser } from '../controllers/authController.js';
-import { authMiddleware } from '../middleware/authMiddleware.js';
-
+import { register, login } from '../controllers/authController.js';
 const router = express.Router();
 
-// Register a new user
+// Registration endpoint - handles both student and alumni
 router.post('/register', register);
 
-// Login user
+// Login endpoint with strict role validation
 router.post('/login', login);
-
-// Get current user (protected route)
-router.get('/me', authMiddleware, getCurrentUser);
 
 export default router;

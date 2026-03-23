@@ -1,16 +1,21 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
 import { GraduationCap, ArrowLeft, Eye, EyeOff } from 'lucide-react';
+import { useAuth } from '../contexts/AuthContext';
 
 const AlumniLogin = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const navigate = useNavigate();
+  const { login, loading, error } = useAuth();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log('Alumni login:', { email, password });
+    try {
+      await login(email, password, 'alumni');
+    } catch (err) {
+      // Error is handled by AuthContext
+      console.error('Alumni login error:', err);
+    }
   };
 
   return (
@@ -18,7 +23,7 @@ const AlumniLogin = () => {
       <div className="max-w-md w-full">
         {/* Back Button */}
         <button
-          onClick={() => navigate('/')}
+          onClick={() => window.history.back()}
           className="mb-6 flex items-center text-gray-400 hover:text-white transition-colors"
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
@@ -83,8 +88,8 @@ const AlumniLogin = () => {
               </div>
             </div>
 
-            {/* Remember Me */}
-            <div className="flex items-center justify-start">
+            {/* Remember Me & Forgot Password */}
+            <div className="flex items-center justify-between">
               <div className="flex items-center">
                 <input
                   type="checkbox"
@@ -95,17 +100,40 @@ const AlumniLogin = () => {
                   Remember me
                 </label>
               </div>
+              <a href="#" className="text-sm text-green-400 hover:text-green-500">
+                Forgot password?
+              </a>
             </div>
+
+            {/* Error Display */}
+            {error && (
+              <div className="bg-red-500 bg-opacity-20 border border-red-500 text-red-400 px-4 py-3 rounded-lg">
+                {error}
+              </div>
+            )}
 
             {/* Login Button */}
             <button
               type="submit"
-              className="w-full bg-green-400 text-gray-900 py-3 rounded-lg font-semibold hover:bg-green-500 transition-colors duration-300 flex items-center justify-center"
+              disabled={loading}
+              className="w-full bg-green-400 text-gray-900 px-6 py-3 rounded-lg font-semibold hover:bg-green-500 transition-colors duration-300 flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              Login as Alumni
-              <svg className="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
+              {loading ? (
+                <>
+                  <svg className="animate-spin h-4 w-4 mr-2" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                  </svg>
+                  Logging in...
+                </>
+              ) : (
+                <>
+                  Login as Alumni
+                  <svg className="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                </>
+              )}
             </button>
           </form>
 
@@ -113,9 +141,9 @@ const AlumniLogin = () => {
           <div className="mt-6 text-center">
             <p className="text-gray-400">
               Don't have an account?{' '}
-              <Link to="/register" className="text-green-400 hover:text-green-500">
+              <a href="/register" className="text-green-400 hover:text-green-500">
                 Register here
-              </Link>
+              </a>
             </p>
           </div>
         </div>

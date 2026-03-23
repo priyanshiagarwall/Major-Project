@@ -68,8 +68,15 @@ export function AuthProvider({ children }) {
         throw new Error('All required fields must be filled');
       }
 
+<<<<<<< HEAD
       const response = await axios.post('http://localhost:4000/api/auth/register', userData);
       const { user: newUser } = response.data;
+=======
+      // Make actual API call
+      const response = await axios.post('http://localhost:4000/api/auth/register', userData);
+
+      const { user: newUser, message } = response.data;
+>>>>>>> e86dbdf (Database changes)
 
       // Store token and user data
       if (response.data.token) {

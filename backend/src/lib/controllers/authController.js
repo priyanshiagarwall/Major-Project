@@ -5,6 +5,7 @@ import bcrypt from 'bcryptjs';
 // Register controller - handles both student and alumni registration
 export const register = async (req, res) => {
   try {
+<<<<<<< HEAD
     const {
       name,
       email,
@@ -40,6 +41,12 @@ export const register = async (req, res) => {
       experience,
       linkedinProfile
     });
+=======
+    const { name, email, password, role, graduationYear, major, jobTitle, company, location, bio, skills, interests, industry, experience, linkedinProfile } = req.body;
+
+    // Debug logging to check what fields are being received
+    console.log('Request body fields:', { name, email, role, graduationYear, major, jobTitle, company, location, bio, skills, interests, industry, experience, linkedinProfile });
+>>>>>>> e86dbdf (Database changes)
     console.log('Industry field specifically:', industry);
 
     // Basic Validation

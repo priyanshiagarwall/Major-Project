@@ -105,8 +105,8 @@ const StudentLogin = () => {
               </div>
             </div>
 
-            {/* Remember Me & Forgot Password */}
-            <div className="flex items-center justify-between">
+            {/* Remember Me */}
+            <div className="flex items-center justify-start">
               <div className="flex items-center">
                 <input
                   type="checkbox"
@@ -117,9 +117,6 @@ const StudentLogin = () => {
                   Remember me
                 </label>
               </div>
-              <a href="#" className="text-sm text-green-400 hover:text-green-500">
-                Forgot password?
-              </a>
             </div>
 
             {/* Login Button */}

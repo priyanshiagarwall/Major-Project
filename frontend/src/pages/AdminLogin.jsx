@@ -15,7 +15,7 @@ const AdminLogin = () => {
     <div className="min-h-screen bg-gray-900 text-white flex items-center justify-center px-4">
       <div className="max-w-md w-full">
         {/* Back Button */}
-        <button 
+        <button
           onClick={() => window.history.back()}
           className="mb-6 flex items-center text-gray-400 hover:text-white transition-colors"
         >
@@ -81,8 +81,8 @@ const AdminLogin = () => {
               </div>
             </div>
 
-            {/* Remember Me & Forgot Password */}
-            <div className="flex items-center justify-between">
+            {/* Remember Me */}
+            <div className="flex items-center justify-start">
               <div className="flex items-center">
                 <input
                   type="checkbox"
@@ -93,9 +93,6 @@ const AdminLogin = () => {
                   Remember me
                 </label>
               </div>
-              <a href="#" className="text-sm text-green-400 hover:text-green-500">
-                Forgot password?
-              </a>
             </div>
 
             {/* Login Button */}

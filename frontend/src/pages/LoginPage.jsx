@@ -30,7 +30,7 @@ export default function LoginPage() {
         setIsLoading(true);
 
         try {
-            await login(formData.email, formData.password, formData.role);
+            await login(formData.email, formData.password);
         } catch (err) {
             // Error is handled by AuthContext
         } finally {

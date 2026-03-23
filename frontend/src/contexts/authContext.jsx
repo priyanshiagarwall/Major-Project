@@ -28,33 +28,31 @@ export function AuthProvider({ children }) {
     initializeAuth();
   }, []);
 
-  const login = async (email, password) => {
+  const login = async (email, password, role) => {
     setLoading(true);
     setError(null);
     try {
-      if (!email || !password) throw new Error('Email and password are required');
-      
+      if (!email || !password || !role) throw new Error('Email, password, and role are required');
+
+      // Make actual API call with role parameter
       const response = await axios.post('http://localhost:4000/api/auth/login', {
         email,
-        password
+        password,
+        role
       });
 
-      const { user: userData, token } = response.data;
-      
-      localStorage.setItem('token', token);
+      const { user: userData } = response.data;
+
+      // Store token and user data
+      if (response.data.token) {
+        localStorage.setItem('token', response.data.token);
+      }
       localStorage.setItem('user', JSON.stringify(userData));
       setUser(userData);
 
-      // Redirect based on role
-      if (userData.role === 'admin') {
-        navigate('/admin');
-      } else if (userData.role === 'alumni') {
-        navigate('/alumni-dashboard');
-      } else {
-        navigate('/dashboard');
-      }
+      navigate(`/${role}-dashboard`);
     } catch (err) {
-      const errorMessage = err.response?.data?.error || err.message || 'Login failed';
+      const errorMessage = err.response?.data?.message || err.message || 'Login failed';
       setError(errorMessage);
       throw new Error(errorMessage);
     } finally {
@@ -71,20 +69,16 @@ export function AuthProvider({ children }) {
       }
 
       const response = await axios.post('http://localhost:4000/api/auth/register', userData);
-      const { user: newUser, token } = response.data;
-      
-      localStorage.setItem('token', token);
+      const { user: newUser } = response.data;
+
+      // Store token and user data
+      if (response.data.token) {
+        localStorage.setItem('token', response.data.token);
+      }
       localStorage.setItem('user', JSON.stringify(newUser));
       setUser(newUser);
 
-      // Redirect based on role
-      if (newUser.role === 'admin') {
-        navigate('/admin');
-      } else if (newUser.role === 'alumni') {
-        navigate('/alumni-dashboard');
-      } else {
-        navigate('/dashboard');
-      }
+      navigate(`/${userData.role}-dashboard`);
     } catch (err) {
       const errorMessage = err.response?.data?.error || err.message || 'Registration failed';
       setError(errorMessage);

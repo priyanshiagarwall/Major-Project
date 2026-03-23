@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/Tabs';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
@@ -12,7 +12,6 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/Alert';
 
 export default function RegisterPage() {
-    const navigate = useNavigate();
     const [searchParams] = useSearchParams();
     const { register, error: authError, loading: authLoading } = useAuth();
     const [isLoading, setIsLoading] = useState(false);
@@ -51,8 +50,10 @@ export default function RegisterPage() {
                     password: formValues['alumni-password'],
                     role: 'alumni',
                     graduationYear: parseInt(formValues['grad-year']),
+                    linkedinProfile: formValues['linkedin-id'],
                     company: formValues['company'],
-                    jobTitle: formValues['current-position']
+                    jobTitle: formValues['current-position'],
+                    industry: formValues['industry']
                 });
             }
         } catch (err) {
@@ -97,7 +98,7 @@ export default function RegisterPage() {
                 )}
 
                 <Tabs
-                    defaultValue="student"
+                    value={activeTab}
                     className="w-full"
                     onValueChange={(value) => setActiveTab(value)}
                 >
@@ -262,6 +263,26 @@ export default function RegisterPage() {
                                             name="current-position"
                                             type="text"
                                             required
+                                            className="bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-2 focus:ring-green-400 focus:border-transparent"
+                                        />
+                                    </div>
+                                    <div className="space-y-2">
+                                        <Label htmlFor="linkedin-id" className="text-gray-300">LinkedIn ID</Label>
+                                        <Input
+                                            id="linkedin-id"
+                                            name="linkedin-id"
+                                            type="text"
+                                            placeholder="e.g. vijay-yadav-123"
+                                            className="bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-2 focus:ring-green-400 focus:border-transparent"
+                                        />
+                                    </div>
+                                    <div className="space-y-2">
+                                        <Label htmlFor="industry" className="text-gray-300">Industry</Label>
+                                        <Input
+                                            id="industry"
+                                            name="industry"
+                                            type="text"
+                                            placeholder="e.g., Software Engineering, Finance, Healthcare"
                                             className="bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-2 focus:ring-green-400 focus:border-transparent"
                                         />
                                     </div>

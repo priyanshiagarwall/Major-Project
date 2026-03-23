@@ -34,6 +34,10 @@ export default function RegisterPage() {
         const formData = new FormData(e.currentTarget);
         const formValues = Object.fromEntries(formData.entries());
 
+        // Debug logging to check what fields are being captured
+        console.log('Form values:', formValues);
+        console.log('Industry field value:', formValues['industry']);
+
         try {
             if (type === 'student') {
                 await register({
@@ -52,7 +56,8 @@ export default function RegisterPage() {
                     role: 'alumni',
                     graduationYear: parseInt(formValues['grad-year']),
                     company: formValues['company'],
-                    jobTitle: formValues['current-position']
+                    jobTitle: formValues['current-position'],
+                    industry: formValues['industry']
                 });
             }
         } catch (err) {
@@ -262,6 +267,16 @@ export default function RegisterPage() {
                                             name="current-position"
                                             type="text"
                                             required
+                                            className="bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-2 focus:ring-green-400 focus:border-transparent"
+                                        />
+                                    </div>
+                                    <div className="space-y-2">
+                                        <Label htmlFor="industry" className="text-gray-300">Industry</Label>
+                                        <Input
+                                            id="industry"
+                                            name="industry"
+                                            type="text"
+                                            placeholder="e.g., Software Engineering, Finance, Healthcare"
                                             className="bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-2 focus:ring-green-400 focus:border-transparent"
                                         />
                                     </div>

@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
 
 const AuthContext = createContext(undefined);
 
@@ -31,28 +32,30 @@ export function AuthProvider({ children }) {
     setLoading(true);
     setError(null);
     try {
-      if (!email || !password) throw new Error('Email and password are required');
-      
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      if (!email || !password || !role) throw new Error('Email, password, and role are required');
 
-      const mockUser = {
-        id: '123',
+      // Make actual API call with role parameter
+      const response = await axios.post('http://localhost:5001/api/auth/login', {
         email,
-        name: email.split('@')[0],
-        role: role || 'student',
-        token: 'mock-jwt-token'
-      };
+        password,
+        role
+      });
 
-      localStorage.setItem('token', mockUser.token);
-      localStorage.setItem('user', JSON.stringify(mockUser));
-      setUser(mockUser);
+      const { user: userData, message } = response.data;
+
+      // Store token and user data
+      if (response.data.token) {
+        localStorage.setItem('token', response.data.token);
+      }
+      localStorage.setItem('user', JSON.stringify(userData));
+      setUser(userData);
 
       // Redirect using React Router
       navigate(`/${role}-dashboard`);
     } catch (err) {
-      setError(err.message);
-      throw err;
+      const errorMessage = err.response?.data?.message || err.message || 'Login failed';
+      setError(errorMessage);
+      throw new Error(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -65,22 +68,24 @@ export function AuthProvider({ children }) {
       if (!userData.email || !userData.password || !userData.name || !userData.role) {
         throw new Error('All required fields must be filled');
       }
-      await new Promise(resolve => setTimeout(resolve, 1000));
 
-      const mockUser = {
-        ...userData,
-        id: 'user-' + Math.random().toString(36).substr(2, 9),
-        token: 'mock-jwt-token'
-      };
+      // Make actual API call
+      const response = await axios.post('http://localhost:5001/api/auth/register', userData);
 
-      localStorage.setItem('token', mockUser.token);
-      localStorage.setItem('user', JSON.stringify(mockUser));
-      setUser(mockUser);
+      const { user: newUser, message } = response.data;
+
+      // Store token and user data
+      if (response.data.token) {
+        localStorage.setItem('token', response.data.token);
+      }
+      localStorage.setItem('user', JSON.stringify(newUser));
+      setUser(newUser);
 
       navigate(`/${userData.role}-dashboard`);
     } catch (err) {
-      setError(err.message);
-      throw err;
+      const errorMessage = err.response?.data?.error || err.message || 'Registration failed';
+      setError(errorMessage);
+      throw new Error(errorMessage);
     } finally {
       setLoading(false);
     }

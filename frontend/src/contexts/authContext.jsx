@@ -10,6 +10,7 @@ export function AuthProvider({ children }) {
   const [error, setError] = useState(null);
   const navigate = useNavigate();
 
+  // Initialize auth state from localStorage on load
   useEffect(() => {
     const initializeAuth = () => {
       try {
@@ -19,6 +20,7 @@ export function AuthProvider({ children }) {
           setUser(JSON.parse(userData));
         }
       } catch (error) {
+        console.error("Auth initialization error:", error);
         localStorage.removeItem('token');
         localStorage.removeItem('user');
       } finally {
@@ -32,24 +34,18 @@ export function AuthProvider({ children }) {
     setLoading(true);
     setError(null);
     try {
-      if (!email || !password || !role) throw new Error('Email, password, and role are required');
+      if (!email || !password || !role) {
+        throw new Error('Email, password, and role are required');
+      }
 
       // Make actual API call with role parameter
-<<<<<<< HEAD
       const response = await axios.post('http://localhost:4000/api/auth/login', {
-=======
-      const response = await axios.post('http://localhost:5001/api/auth/login', {
->>>>>>> f522fc1738a9e43ae3222d527bc7dd50284c1ef0
         email,
         password,
         role
       });
 
-<<<<<<< HEAD
       const { user: userData } = response.data;
-=======
-      const { user: userData, message } = response.data;
->>>>>>> f522fc1738a9e43ae3222d527bc7dd50284c1ef0
 
       // Store token and user data
       if (response.data.token) {
@@ -58,10 +54,7 @@ export function AuthProvider({ children }) {
       localStorage.setItem('user', JSON.stringify(userData));
       setUser(userData);
 
-<<<<<<< HEAD
-=======
       // Redirect using React Router
->>>>>>> f522fc1738a9e43ae3222d527bc7dd50284c1ef0
       navigate(`/${role}-dashboard`);
     } catch (err) {
       const errorMessage = err.response?.data?.message || err.message || 'Login failed';
@@ -80,22 +73,10 @@ export function AuthProvider({ children }) {
         throw new Error('All required fields must be filled');
       }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
+      // Make actual API call to backend
       const response = await axios.post('http://localhost:4000/api/auth/register', userData);
+
       const { user: newUser } = response.data;
-=======
-      // Make actual API call
-      const response = await axios.post('http://localhost:4000/api/auth/register', userData);
-
-      const { user: newUser, message } = response.data;
->>>>>>> e86dbdf (Database changes)
-=======
-      // Make actual API call
-      const response = await axios.post('http://localhost:5001/api/auth/register', userData);
-
-      const { user: newUser, message } = response.data;
->>>>>>> f522fc1738a9e43ae3222d527bc7dd50284c1ef0
 
       // Store token and user data
       if (response.data.token) {
@@ -104,6 +85,7 @@ export function AuthProvider({ children }) {
       localStorage.setItem('user', JSON.stringify(newUser));
       setUser(newUser);
 
+      // Redirect based on the role provided in userData
       navigate(`/${userData.role}-dashboard`);
     } catch (err) {
       const errorMessage = err.response?.data?.error || err.message || 'Registration failed';
@@ -130,6 +112,8 @@ export function AuthProvider({ children }) {
 
 export function useAuth() {
   const context = useContext(AuthContext);
-  if (context === undefined) throw new Error('useAuth must be used within an AuthProvider');
+  if (context === undefined) {
+    throw new Error('useAuth must be used within an AuthProvider');
+  }
   return context;
 }

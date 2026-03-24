@@ -1,10 +1,5 @@
 import { useState, useEffect } from 'react';
-<<<<<<< HEAD
-import { useSearchParams } from 'react-router-dom';
-import { Link } from 'react-router-dom';
-=======
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
->>>>>>> e86dbdf (Database changes)
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/Tabs';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
@@ -15,6 +10,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/Alert';
 
 export default function RegisterPage() {
+    const navigate = useNavigate();
     const [searchParams] = useSearchParams();
     const { register, error: authError, loading: authLoading } = useAuth();
     const [isLoading, setIsLoading] = useState(false);
@@ -194,33 +190,18 @@ export default function RegisterPage() {
                                         <Input name="current-position" required className="bg-gray-700 border-gray-600 text-white" />
                                     </div>
                                     <div className="space-y-2">
-<<<<<<< HEAD
-                                        <Label htmlFor="linkedin-id" className="text-gray-300">LinkedIn ID</Label>
-                                        <Input
-                                            id="linkedin-id"
-                                            name="linkedin-id"
-                                            type="text"
-                                            placeholder="e.g. vijay-yadav-123"
-                                            className="bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-2 focus:ring-green-400 focus:border-transparent"
-                                        />
+                                        <Label className="text-gray-300">LinkedIn ID</Label>
+                                        <Input name="linkedin-id" placeholder="e.g. john-doe-123" className="bg-gray-700 border-gray-600 text-white" />
                                     </div>
                                     <div className="space-y-2">
-                                        <Label htmlFor="industry" className="text-gray-300">Industry</Label>
+                                        <Label className="text-gray-300">Industry</Label>
                                         <Input
                                             id="industry"
                                             name="industry"
                                             type="text"
-                                            placeholder="e.g., Software Engineering, Finance, Healthcare"
-                                            className="bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-2 focus:ring-green-400 focus:border-transparent"
+                                            placeholder="e.g., Software Engineering, Finance"
+                                            className="bg-gray-700 border-gray-600 text-white placeholder-gray-400"
                                         />
-=======
-                                        <Label className="text-gray-300">LinkedIn ID</Label>
-                                        <Input name="linkedin-id" placeholder="e.g. john-doe-123" className="bg-gray-700 border-gray-600 text-white" />
->>>>>>> e86dbdf (Database changes)
-                                    </div>
-                                    <div className="space-y-2">
-                                        <Label className="text-gray-300">Industry</Label>
-                                        <Input name="industry" placeholder="e.g. Software" className="bg-gray-700 border-gray-600 text-white" />
                                     </div>
                                     <div className="space-y-2">
                                         <Label className="text-gray-300">Company</Label>

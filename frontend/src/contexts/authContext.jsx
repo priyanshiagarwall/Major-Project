@@ -35,13 +35,21 @@ export function AuthProvider({ children }) {
       if (!email || !password || !role) throw new Error('Email, password, and role are required');
 
       // Make actual API call with role parameter
+<<<<<<< HEAD
       const response = await axios.post('http://localhost:4000/api/auth/login', {
+=======
+      const response = await axios.post('http://localhost:5001/api/auth/login', {
+>>>>>>> f522fc1738a9e43ae3222d527bc7dd50284c1ef0
         email,
         password,
         role
       });
 
+<<<<<<< HEAD
       const { user: userData } = response.data;
+=======
+      const { user: userData, message } = response.data;
+>>>>>>> f522fc1738a9e43ae3222d527bc7dd50284c1ef0
 
       // Store token and user data
       if (response.data.token) {
@@ -50,6 +58,10 @@ export function AuthProvider({ children }) {
       localStorage.setItem('user', JSON.stringify(userData));
       setUser(userData);
 
+<<<<<<< HEAD
+=======
+      // Redirect using React Router
+>>>>>>> f522fc1738a9e43ae3222d527bc7dd50284c1ef0
       navigate(`/${role}-dashboard`);
     } catch (err) {
       const errorMessage = err.response?.data?.message || err.message || 'Login failed';
@@ -69,6 +81,7 @@ export function AuthProvider({ children }) {
       }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
       const response = await axios.post('http://localhost:4000/api/auth/register', userData);
       const { user: newUser } = response.data;
 =======
@@ -77,6 +90,12 @@ export function AuthProvider({ children }) {
 
       const { user: newUser, message } = response.data;
 >>>>>>> e86dbdf (Database changes)
+=======
+      // Make actual API call
+      const response = await axios.post('http://localhost:5001/api/auth/register', userData);
+
+      const { user: newUser, message } = response.data;
+>>>>>>> f522fc1738a9e43ae3222d527bc7dd50284c1ef0
 
       // Store token and user data
       if (response.data.token) {

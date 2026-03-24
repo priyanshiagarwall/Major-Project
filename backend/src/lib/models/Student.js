@@ -7,7 +7,7 @@ const studentSchema = new mongoose.Schema({
   role: { type: String, default: 'student' },
   avatarUrl: String,
   graduationYear: Number,
-  major: String,
+  // major: String,
   interests: [String],
   skills: [String],
   bio: String,

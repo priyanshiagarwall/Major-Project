@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Users, ArrowLeft, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 
@@ -11,9 +12,10 @@ const StudentLogin = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
+      // Explicitly passing 'student' role to prevent leakage
       await login(email, password, 'student');
     } catch (err) {
-      // Error is handled by AuthContext
+      // Error state is handled globally by AuthContext
       console.error('Student login error:', err);
     }
   };
@@ -22,16 +24,16 @@ const StudentLogin = () => {
     <div className="min-h-screen bg-gray-900 text-white flex items-center justify-center px-4">
       <div className="max-w-md w-full">
         {/* Back Button */}
-        <button
-          onClick={() => window.history.back()}
-          className="mb-6 flex items-center text-gray-400 hover:text-white transition-colors"
+        <Link
+          to="/"
+          className="mb-6 inline-flex items-center text-gray-400 hover:text-white transition-colors"
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
           Back to Home
-        </button>
+        </Link>
 
         {/* Login Card */}
-        <div className="bg-gray-800 rounded-lg p-8">
+        <div className="bg-gray-800 rounded-lg p-8 shadow-2xl border border-gray-700">
           {/* Icon */}
           <div className="flex justify-center mb-6">
             <div className="bg-green-400 bg-opacity-20 p-4 rounded-full">
@@ -44,6 +46,13 @@ const StudentLogin = () => {
           <p className="text-gray-400 text-center mb-8">
             Access mentorship opportunities, job postings, and connect with alumni
           </p>
+
+          {/* Error Display */}
+          {error && (
+            <div className="mb-6 bg-red-500 bg-opacity-10 border border-red-500 text-red-400 px-4 py-3 rounded-lg text-sm animate-pulse">
+              {error}
+            </div>
+          )}
 
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-6">
@@ -105,13 +114,6 @@ const StudentLogin = () => {
               </a>
             </div>
 
-            {/* Error Display */}
-            {error && (
-              <div className="bg-red-500 bg-opacity-20 border border-red-500 text-red-400 px-4 py-3 rounded-lg">
-                {error}
-              </div>
-            )}
-
             {/* Login Button */}
             <button
               type="submit"
@@ -139,11 +141,11 @@ const StudentLogin = () => {
 
           {/* Register Link */}
           <div className="mt-6 text-center">
-            <p className="text-gray-400">
+            <p className="text-gray-400 text-sm">
               Don't have an account?{' '}
-              <a href="/register" className="text-green-400 hover:text-green-500">
+              <Link to="/register" className="text-green-400 font-semibold hover:text-green-500 transition-colors">
                 Register here
-              </a>
+              </Link>
             </p>
           </div>
         </div>

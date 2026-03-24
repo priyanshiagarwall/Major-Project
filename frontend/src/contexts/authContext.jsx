@@ -10,6 +10,7 @@ export function AuthProvider({ children }) {
   const [error, setError] = useState(null);
   const navigate = useNavigate();
 
+  // Initialize auth state from localStorage on load
   useEffect(() => {
     const initializeAuth = () => {
       try {
@@ -19,6 +20,7 @@ export function AuthProvider({ children }) {
           setUser(JSON.parse(userData));
         }
       } catch (error) {
+        console.error("Auth initialization error:", error);
         localStorage.removeItem('token');
         localStorage.removeItem('user');
       } finally {
@@ -32,16 +34,18 @@ export function AuthProvider({ children }) {
     setLoading(true);
     setError(null);
     try {
-      if (!email || !password || !role) throw new Error('Email, password, and role are required');
+      if (!email || !password || !role) {
+        throw new Error('Email, password, and role are required');
+      }
 
       // Make actual API call with role parameter
-      const response = await axios.post('http://localhost:5001/api/auth/login', {
+      const response = await axios.post('http://localhost:4000/api/auth/login', {
         email,
         password,
         role
       });
 
-      const { user: userData, message } = response.data;
+      const { user: userData } = response.data;
 
       // Store token and user data
       if (response.data.token) {
@@ -69,10 +73,10 @@ export function AuthProvider({ children }) {
         throw new Error('All required fields must be filled');
       }
 
-      // Make actual API call
-      const response = await axios.post('http://localhost:5001/api/auth/register', userData);
+      // Make actual API call to backend
+      const response = await axios.post('http://localhost:4000/api/auth/register', userData);
 
-      const { user: newUser, message } = response.data;
+      const { user: newUser } = response.data;
 
       // Store token and user data
       if (response.data.token) {
@@ -81,6 +85,7 @@ export function AuthProvider({ children }) {
       localStorage.setItem('user', JSON.stringify(newUser));
       setUser(newUser);
 
+      // Redirect based on the role provided in userData
       navigate(`/${userData.role}-dashboard`);
     } catch (err) {
       const errorMessage = err.response?.data?.error || err.message || 'Registration failed';
@@ -107,6 +112,8 @@ export function AuthProvider({ children }) {
 
 export function useAuth() {
   const context = useContext(AuthContext);
-  if (context === undefined) throw new Error('useAuth must be used within an AuthProvider');
+  if (context === undefined) {
+    throw new Error('useAuth must be used within an AuthProvider');
+  }
   return context;
 }

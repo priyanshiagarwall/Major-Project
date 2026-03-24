@@ -5,38 +5,52 @@ import bcrypt from 'bcryptjs';
 // Register controller - handles both student and alumni registration
 export const register = async (req, res) => {
   try {
-    const { name, email, password, role, graduationYear, major, jobTitle, company, location, bio, skills, interests, industry, experience } = req.body;
+    const {
+      name,
+      email,
+      password,
+      role,
+      graduationYear,
+      // major,
+      jobTitle,
+      company,
+      location,
+      bio,
+      skills,
+      interests,
+      industry,
+      experience,
+      linkedinProfile
+    } = req.body;
 
-    // Debug logging to check what fields are being received
-    console.log('Request body fields:', { name, email, role, graduationYear, major, jobTitle, company, location, bio, skills, interests, industry, experience });
-    console.log('Industry field specifically:', industry);
+    // Debug logging to check fields
+    console.log(`Attempting to register ${role}: ${email}`);
+    console.log('Industry received:', industry);
 
-    // Basic Validation
+    // 1. Basic Validation
     if (!name || !email || !password || !role) {
       return res.status(400).json({ error: "Missing required fields: name, email, password, role" });
     }
 
-    // Validate role
+    // 2. Validate role
     if (!['student', 'alumni'].includes(role)) {
       return res.status(400).json({ error: "Invalid role. Must be 'student' or 'alumni'" });
     }
 
-    console.log(`Registering ${role}: ${name}`);
-
-    // Select the appropriate model based on role
+    // 3. Select Model based on role
     const Model = role === 'student' ? Student : Alumni;
 
-    // Check if user already exists in the appropriate collection
+    // 4. Check if user already exists in the specific collection
     const existingUser = await Model.findOne({ email });
     if (existingUser) {
       return res.status(400).json({ error: `User with this email already exists as a ${role}` });
     }
 
-    // Hash password
+    // 5. Hash password
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
 
-    // Create user data based on role
+    // 6. Construct user data object
     const userData = {
       name,
       email,
@@ -44,22 +58,18 @@ export const register = async (req, res) => {
       role,
     };
 
-    // Add role-specific fields
+    // 7. Add role-specific fields
     if (role === 'student') {
       userData.interests = interests || [];
       userData.seekingMentorship = true;
-      userData.careerGoals = [];
       if (graduationYear) userData.graduationYear = graduationYear;
-      if (major) userData.major = major;
+      // if (major) userData.major = major;
       if (skills) userData.skills = Array.isArray(skills) ? skills : [skills];
       if (bio) userData.bio = bio;
     } else if (role === 'alumni') {
       userData.willingToMentor = true;
-      userData.mentorshipAreas = [];
-      userData.careerJourney = [];
-      userData.achievements = [];
       if (graduationYear) userData.graduationYear = graduationYear;
-      if (major) userData.major = major;
+      // if (major) userData.major = major;
       if (jobTitle) userData.jobTitle = jobTitle;
       if (company) userData.company = company;
       if (location) userData.location = location;
@@ -67,11 +77,13 @@ export const register = async (req, res) => {
       if (bio) userData.bio = bio;
       if (industry) userData.industry = industry;
       if (experience) userData.experience = experience;
+      if (linkedinProfile) userData.linkedinProfile = linkedinProfile;
     }
 
+    // 8. Save to MongoDB
     const user = await Model.create(userData);
 
-    // Remove password from response
+    // 9. Return response without password
     const userResponse = user.toObject();
     delete userResponse.password;
 
@@ -79,6 +91,7 @@ export const register = async (req, res) => {
       message: `${role.charAt(0).toUpperCase() + role.slice(1)} registered successfully`,
       user: userResponse
     });
+
   } catch (err) {
     console.error("Registration error:", err);
     if (err.code === 11000) {
@@ -98,22 +111,20 @@ export const login = async (req, res) => {
       return res.status(400).json({ error: "Missing required fields: email, password, role" });
     }
 
-    // Validate role
+    // Validate role selection
     if (!['student', 'alumni'].includes(role)) {
-      return res.status(400).json({ error: "Invalid role. Must be 'student' or 'alumni'" });
+      return res.status(400).json({ error: "Invalid role selection." });
     }
 
     console.log(`Login attempt for ${role}: ${email}`);
 
-    // Select the appropriate model based on role - THIS IS THE KEY FIX
+    // Selection of correct collection to prevent "Student logging in as Alumni"
     const Model = role === 'student' ? Student : Alumni;
-
-    // Only search in the appropriate collection
     const user = await Model.findOne({ email });
 
     if (!user) {
       return res.status(401).json({
-        message: `User not found in ${role} collection. Please check your email and role selection.`
+        message: `Account not found for ${email} in the ${role} portal.`
       });
     }
 
@@ -123,7 +134,6 @@ export const login = async (req, res) => {
       return res.status(401).json({ message: "Invalid password" });
     }
 
-    // Remove password from response
     const userResponse = user.toObject();
     delete userResponse.password;
 

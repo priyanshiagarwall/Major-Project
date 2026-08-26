@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Users, Briefcase, Calendar, MessageSquare, Settings, User } from "lucide-react";
+import { Users, Briefcase, Calendar, MessageSquare, Settings, User, Linkedin } from "lucide-react";
 
 const AlumniDashboard = () => {
   return (
@@ -73,9 +73,11 @@ const AlumniDashboard = () => {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Button className="w-full bg-green-400 text-gray-900 hover:bg-green-500">
-              Edit Profile
-            </Button>
+            <Link to="/profile">
+              <Button className="w-full bg-green-400 text-gray-900 hover:bg-green-500">
+                View Profile
+              </Button>
+            </Link>
           </CardContent>
         </Card>
 
@@ -112,7 +114,71 @@ const AlumniDashboard = () => {
             </Button>
           </CardContent>
         </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Linkedin className="h-5 w-5 text-green-400" />
+              LinkedIn Integration
+            </CardTitle>
+            <CardDescription>
+              Import your work experience from LinkedIn profile
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Link to="/profile">
+              <Button className="w-full bg-green-400 text-gray-900 hover:bg-green-500">
+                Import from LinkedIn
+              </Button>
+            </Link>
+          </CardContent>
+        </Card>
       </div>
+
+      {/* Profile Section */}
+      <Card className="mb-8">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <User className="h-6 w-6 text-green-400" />
+            Your Profile
+          </CardTitle>
+          <CardDescription>
+            Quick overview of your professional profile
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="flex flex-col md:flex-row gap-6">
+            <div className="flex-shrink-0">
+              <div className="w-24 h-24 bg-green-400 rounded-full flex items-center justify-center">
+                <User className="h-12 w-12 text-gray-900" />
+              </div>
+            </div>
+            <div className="flex-1">
+              <h3 className="text-xl font-semibold text-white mb-2">Your Name</h3>
+              <p className="text-emerald-400 mb-2">Software Engineer at Tech Company</p>
+              <p className="text-gray-400 mb-4">Alumni 2020 • Computer Science</p>
+              <div className="flex flex-wrap gap-2 mb-4">
+                <span className="px-3 py-1 bg-gray-700 text-gray-300 rounded-full text-sm">JavaScript</span>
+                <span className="px-3 py-1 bg-gray-700 text-gray-300 rounded-full text-sm">React</span>
+                <span className="px-3 py-1 bg-gray-700 text-gray-300 rounded-full text-sm">Node.js</span>
+                <span className="px-3 py-1 bg-gray-700 text-gray-300 rounded-full text-sm">Python</span>
+              </div>
+              <div className="flex gap-3">
+                <Link to="/profile">
+                  <Button className="bg-green-400 text-gray-900 hover:bg-green-500">
+                    View Full Profile
+                  </Button>
+                </Link>
+                <Link to="/profile">
+                  <Button variant="outline" className="border-gray-600 text-gray-300 hover:bg-gray-800">
+                    Edit Profile
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Recent Activity */}
       <Card>

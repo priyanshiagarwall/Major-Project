@@ -8,17 +8,22 @@ const userSchema = new mongoose.Schema({
   role: { type: String, enum: ['student', 'alumni', 'admin'], default: 'student' },
   avatarUrl: String,
   // Profile fields (mostly for Alumni)
+  headline: String,
   graduationYear: Number,
   major: String,
   jobTitle: String,
   company: String,
   location: String,
   bio: String,
+  phone: String,
+  linkedinUrl: String,
   skills: [String],
   careerJourney: [{
     year: Number,
-    role: String,
-    company: String
+    title: String,
+    company: String,
+    duration: String,
+    description: String
   }]
 }, { timestamps: true });
 

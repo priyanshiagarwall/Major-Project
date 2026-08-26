@@ -14,6 +14,7 @@ import StudentDashboard from './pages/StudentDashboard';
 import AlumniDashboard from './pages/AlumniDashboard';
 import DirectoryPage from './pages/Directory';
 import AlumnusProfilePage from './pages/AlumnusDetail';
+import AlumniProfile from './pages/AlumniProfile';
 import { MentorshipForm } from './pages/Mentorship';
 import JobsPage from './pages/JobsPage';
 import EventsPage from './pages/EventsPage';
@@ -50,6 +51,8 @@ function App() {
             {/* Core Feature Routes */}
             <Route path="/directory" element={<DirectoryPage />} />
             <Route path="/directory/:id" element={<AlumnusProfilePage />} />
+            <Route path="/profile" element={<AlumniProfile />} />
+            <Route path="/profile/:id" element={<AlumniProfile />} />
             <Route path="/mentorship" element={<MentorshipForm />} />
             <Route path="/jobs" element={<JobsPage />} />
             <Route path="/events" element={<EventsPage />} />

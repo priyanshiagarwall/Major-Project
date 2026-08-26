@@ -1,6 +1,7 @@
 import Student from '../models/Student.js';
 import Alumni from '../models/Alumni.js';
 import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
 
 // Register controller - handles both student and alumni registration
 export const register = async (req, res) => {
@@ -137,9 +138,17 @@ export const login = async (req, res) => {
     const userResponse = user.toObject();
     delete userResponse.password;
 
+    // Generate JWT token
+    const token = jwt.sign(
+      { userId: user._id, email: user.email, role: user.role },
+      process.env.JWT_SECRET || 'your-secret-key',
+      { expiresIn: '24h' }
+    );
+
     res.status(200).json({
       message: `${role.charAt(0).toUpperCase() + role.slice(1)} login successful`,
-      user: userResponse
+      user: userResponse,
+      token: token
     });
   } catch (err) {
     console.error("Login error:", err);
